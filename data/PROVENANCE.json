@@ -1,0 +1,93 @@
+{
+  "source": "Open-Meteo Forecast API (free, no key)",
+  "fetched_at_utc": "2026-12-25T10:18:19.150509+00:00",
+  "license": "CC BY 4.0 (Open-Meteo) \u2014 attribution in README",
+  "rows": 10656,
+  "cities": [
+    {
+      "city": "Jakarta",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-6.2088&longitude=106.8456&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -6.221441,
+      "grid_lon": 106.856186,
+      "elevation_m": 12.0
+    },
+    {
+      "city": "Surabaya",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-7.2575&longitude=112.7521&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -7.2759223,
+      "grid_lon": 112.785774,
+      "elevation_m": 8.0
+    },
+    {
+      "city": "Semarang",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-6.9667&longitude=110.4167&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -6.994727,
+      "grid_lon": 110.430374,
+      "elevation_m": 4.0
+    },
+    {
+      "city": "Bandung",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-6.9175&longitude=107.6191&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -6.9244285,
+      "grid_lon": 107.60539,
+      "elevation_m": 703.0
+    },
+    {
+      "city": "Medan",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=3.5952&longitude=98.6722&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": 3.6203866,
+      "grid_lon": 98.68613,
+      "elevation_m": 26.0
+    },
+    {
+      "city": "Makassar",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-5.1477&longitude=119.4327&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -5.1669593,
+      "grid_lon": 119.43022,
+      "elevation_m": 5.0
+    },
+    {
+      "city": "Palembang",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-2.9761&longitude=104.7754&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -2.9876976,
+      "grid_lon": 104.78261,
+      "elevation_m": 5.0
+    },
+    {
+      "city": "Banjarmasin",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-3.3186&longitude=114.5944&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -3.3391917,
+      "grid_lon": 114.59176,
+      "elevation_m": 6.0
+    },
+    {
+      "city": "Pontianak",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-0.0263&longitude=109.3425&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -0.035149384,
+      "grid_lon": 109.345795,
+      "elevation_m": 8.0
+    },
+    {
+      "city": "Yogyakarta",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-7.7956&longitude=110.3695&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -7.768014,
+      "grid_lon": 110.39183,
+      "elevation_m": 106.0
+    },
+    {
+      "city": "Denpasar",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-8.6705&longitude=115.2126&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": -8.681898,
+      "grid_lon": 115.193794,
+      "elevation_m": 20.0
+    },
+    {
+      "city": "Manado",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=1.4748&longitude=124.8421&hourly=precipitation%2Crain%2Ctemperature_2m%2Crelative_humidity_2m&past_days=30&forecast_days=7&timezone=Asia%2FJakarta",
+      "grid_lat": 1.5114235,
+      "grid_lon": 124.84561,
+      "elevation_m": 56.0
+    }
+  ],
+  "note": "past_days=30 + forecast_days=7 hourly. kind=forecast for future hours, observed_past otherwise. Model data, not gauge/BMKG official warning."
+}

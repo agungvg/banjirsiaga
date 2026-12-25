@@ -1,0 +1,4 @@
+.chdb-data/
+data/cache/
+__pycache__/
+.vercel/

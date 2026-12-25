@@ -1,0 +1,62 @@
+[
+ {
+  "id": "4bfcac49-5db9-453c-96af-3325e3d9cfc4",
+  "timestamp": "2026-12-25T10:21:51.460643+00:00",
+  "type": "trace-create",
+  "body": {
+   "name": "banjirsiaga.advisory",
+   "input": {
+    "city": "Medan"
+   },
+   "output": {
+    "next72_mm": 80.9,
+    "tier": "ORANYE \u2014 waspada"
+   },
+   "metadata": {
+    "clickhouse_query_ms": 18.45,
+    "engine": "chdb/ClickHouse",
+    "source": "Open-Meteo"
+   }
+  }
+ },
+ {
+  "id": "b9fbfc70-3b09-4d53-abc1-c985330cbe3f",
+  "timestamp": "2026-12-25T10:21:51.461047+00:00",
+  "type": "trace-create",
+  "body": {
+   "name": "banjirsiaga.advisory",
+   "input": {
+    "city": "Pontianak"
+   },
+   "output": {
+    "next72_mm": 64.4,
+    "tier": "KUNING \u2014 pantau"
+   },
+   "metadata": {
+    "clickhouse_query_ms": 18.45,
+    "engine": "chdb/ClickHouse",
+    "source": "Open-Meteo"
+   }
+  }
+ },
+ {
+  "id": "c2d2dda9-89bd-4ea6-8ac8-a027108f31b3",
+  "timestamp": "2026-12-25T10:21:51.461398+00:00",
+  "type": "trace-create",
+  "body": {
+   "name": "banjirsiaga.advisory",
+   "input": {
+    "city": "Palembang"
+   },
+   "output": {
+    "next72_mm": 60.5,
+    "tier": "KUNING \u2014 pantau"
+   },
+   "metadata": {
+    "clickhouse_query_ms": 18.45,
+    "engine": "chdb/ClickHouse",
+    "source": "Open-Meteo"
+   }
+  }
+ }
+]

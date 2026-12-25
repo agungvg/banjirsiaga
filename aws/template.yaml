@@ -1,0 +1,34 @@
+# BanjirSiaga AWS deploy blueprint — HONEST: designed, NOT yet deployed (no AWS account ID yet;
+# ClickHouse Data for Good application asks for one of ClickHouse/AWS/Langfuse customer account IDs).
+# Architecture: EventBridge hourly -> Lambda fetch Open-Meteo -> S3 raw snapshot (provenance)
+#   -> ClickHouse Cloud ingest (HTTPS) -> Amplify Hosting serves web/ dashboard.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: BanjirSiaga flood early-warning pipeline
+Parameters:
+  ClickHouseHost: {Type: String, Description: "ClickHouse Cloud host (xxx.clickhouse.cloud)"}
+  ClickHousePassword: {Type: String, NoEcho: true}
+Resources:
+  RawBucket:
+    Type: AWS::S3::Bucket
+    Properties: {BucketName: !Sub "banjirsiaga-raw-${AWS::AccountId}", VersioningConfiguration: {Status: Enabled}}
+  FetchFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.12
+      Handler: fetch.handler
+      CodeUri: lambda/
+      Timeout: 120
+      Environment:
+        Variables:
+          RAW_BUCKET: !Ref RawBucket
+          CLICKHOUSE_HOST: !Ref ClickHouseHost
+          CLICKHOUSE_PASSWORD: !Ref ClickHousePassword
+      Policies: [S3CrudPolicy: {BucketName: !Ref RawBucket}]
+      Events:
+        Hourly:
+          Type: Schedule
+          Properties: {Schedule: "rate(1 hour)"}
+Outputs:
+  RawBucketName: {Value: !Ref RawBucket}
+  Note: {Value: "Dashboard: Amplify Hosting connected to the GitHub repo, root web/. Deploy: sam build && sam deploy --guided"}

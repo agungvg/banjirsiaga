@@ -1,0 +1,29 @@
+{
+ "engine": "chdb (embedded ClickHouse)",
+ "version": "26.12.1.1",
+ "table": "banjirsiaga.rain_hourly MergeTree PARTITION BY toYYYYMM ORDER BY (city,ts_local)",
+ "rows": 10656,
+ "range": [
+  "2026-11-25 00:00:00",
+  "2026-12-31 23:00:00"
+ ],
+ "query_ms": {
+  "q1_72h_ms": 18.45,
+  "q4_daily_ms": 8.24,
+  "q5_hourpattern_ms": 6.36
+ },
+ "top_city_next72": {
+  "city": "Medan",
+  "province": "Sumatera Utara",
+  "past72_mm": 26.4,
+  "next72_mm": 80.9,
+  "next7d_mm": 111.4,
+  "past30d_mm": 532,
+  "peak_hour_mm": 12.4,
+  "heavy_hours": 3,
+  "tier": "ORANYE",
+  "label": "ORANYE \u2014 waspada",
+  "action": "Pantau sungai tiap 3 jam, bersihkan saluran, ingatkan warga dataran rendah.",
+  "color": "#e67e22"
+ }
+}

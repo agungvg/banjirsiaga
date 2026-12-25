@@ -1,0 +1,96 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BanjirSiaga — Peringatan Dini Hujan & Banjir untuk Warga</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--paper:#f7f2e7;--ink:#123332;--teal:#0b5e63;--gold:#c9930a;--line:#d8cfba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 18px 56px}
+header{display:flex;gap:16px;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:16px}
+header img{width:76px;height:76px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,6vw,52px);margin:0;line-height:1.02;letter-spacing:-.5px}
+.sub{font-size:16px;margin:6px 0 0;max-width:640px}
+.meta{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#5a6b68;margin-top:10px}
+.alert{border-left:6px solid var(--gold);background:#fff8e6;padding:12px 14px;margin:18px 0;font-size:15px}
+h2{font-family:Georgia,serif;font-size:26px;margin:34px 0 6px}
+.lead{font-size:17px;line-height:1.55;max-width:720px}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;margin:14px 0}
+.big{font-family:Georgia,serif;font-size:clamp(44px,9vw,76px);line-height:1}
+.big small{font-size:20px}
+.tier{font-weight:800;padding:6px 12px;border-radius:999px;color:#fff;font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fffdf7;border:1px solid var(--line)}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5a6b68}
+td.num,th.num{text-align:right;font-family:ui-monospace,Menlo,monospace}
+tr{cursor:pointer}tr:hover td{background:#f1ead8}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+select{font-size:17px;padding:10px;border:2px solid var(--ink);background:#fff;border-radius:8px;width:100%;max-width:360px}
+#detail{background:var(--ink);color:#f7f2e7;padding:20px;margin-top:16px;border-radius:4px}
+#detail .big{color:#fff}#detail p{font-size:17px;line-height:1.55}
+canvas{width:100%;height:220px;background:#fffdf7;border:1px solid var(--line)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--line);background:#fffdf7}
+.how div{padding:16px;border-right:1px solid var(--line)}.how b{font-family:Georgia,serif;font-size:18px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:#5a6b68;line-height:1.6}
+@media(max-width:640px){th.hide,td.hide{display:none}header img{width:58px;height:58px}}
+</style></head><body><div class="wrap">
+<header><img src="logo.png" alt="Logo BanjirSiaga">
+<div><h1>BanjirSiaga</h1>
+<p class="sub">Hujan 72 jam ke depan, diterjemahkan jadi <b>warna siaga</b> untuk perangkat desa, RT/RW, dan relawan — tanpa perlu paham data.</p>
+<div class="meta" id="meta">memuat data…</div></div></header>
+
+<div class="alert"><b>Bukan peringatan resmi BMKG.</b> Ini heuristik transparan dari prakiraan hujan Open-Meteo. Untuk keputusan evakuasi, selalu ikuti BMKG &amp; BPBD setempat.</div>
+
+<h2>Kota paling rawan 72 jam ke depan</h2>
+<div class="top"><div class="big" id="topCity">—</div><span class="tier" id="topTier">—</span>
+<div class="big" id="topMm">—<small> mm / 72 jam</small></div></div>
+<p class="lead" id="topAction"></p>
+
+<h2>Peringkat 12 kota</h2>
+<p class="lead">Ketuk baris kota untuk detail &amp; grafik hujan harian (30 hari lalu + 7 hari prakiraan).</p>
+<table><thead><tr><th>Kota</th><th>Siaga</th><th class="num">72 jam ke depan</th><th class="num hide">72 jam lalu</th><th class="num hide">7 hari</th></tr></thead>
+<tbody id="rows"></tbody></table>
+
+<h2>Detail kota</h2>
+<select id="pick" aria-label="Pilih kota"></select>
+<div id="detail"></div>
+<h2>Hujan harian (mm)</h2>
+<canvas id="chart" width="920" height="220"></canvas>
+
+<h2>Cara kerja — untuk juri &amp; warga</h2>
+<div class="how">
+<div><b>1 · Data nyata</b><p>Open-Meteo (gratis, CC BY 4.0): hujan per jam 30 hari lalu + 7 hari prakiraan, 12 kota Indonesia. Snapshot + provenance tersimpan di repo.</p></div>
+<div><b>2 · ClickHouse</b><p>10.656 baris masuk tabel MergeTree. Query akumulasi 72 jam, peringkat kota, dan pola jam dihitung ClickHouse (chdb embedded; SQL sama untuk ClickHouse Cloud).</p></div>
+<div><b>3 · Warna siaga</b><p>≥150 mm MERAH · ≥80 ORANYE · ≥30 KUNING · &lt;30 HIJAU. Setiap warna punya tindakan konkret untuk RT/desa.</p></div>
+<div><b>4 · AWS + Langfuse</b><p>Blueprint AWS (Lambda per jam → S3 → ClickHouse Cloud → Amplify) di <code>aws/</code>; setiap saran siaga ditrace Langfuse agar bisa diaudit.</p></div>
+</div>
+<footer>Data: Open-Meteo Forecast API (CC BY 4.0) · Mesin: ClickHouse via chdb · Dibuat untuk ClickHouse Data for Good (APAC) · Kode terbuka di GitHub agungvg/banjirsiaga.<br>
+Ambang warna adalah heuristik awal dan harus dikalibrasi per daerah aliran sungai bersama BPBD sebelum dipakai operasional.</footer>
+</div>
+<script>
+let D;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ document.getElementById('meta').textContent=`data ${d.fetched_at_utc} · ${d.rows.toLocaleString('id-ID')} baris · ClickHouse ${d.engine_version} · query 72 jam ${d.query_ms.q1_72h_ms} ms`;
+ const t=d.cities[0];
+ topCity.textContent=t.city; topTier.textContent=t.label; topTier.style.background=t.color;
+ topMm.innerHTML=t.next72_mm.toFixed(1)+'<small> mm / 72 jam</small>'; topAction.textContent=t.action;
+ rows.innerHTML=d.cities.map(c=>`<tr data-city="${c.city}"><td><b>${c.city}</b><br><small>${c.province}</small></td>
+  <td><span class="dot" style="background:${c.color}"></span>${c.tier}</td>
+  <td class="num"><b>${c.next72_mm.toFixed(1)} mm</b></td><td class="num hide">${c.past72_mm.toFixed(1)}</td><td class="num hide">${c.next7d_mm.toFixed(1)}</td></tr>`).join('');
+ pick.innerHTML=d.cities.map(c=>`<option>${c.city}</option>`).join('');
+ document.querySelectorAll('tr[data-city]').forEach(tr=>tr.onclick=()=>{pick.value=tr.dataset.city;show(tr.dataset.city)});
+ pick.onchange=()=>show(pick.value); show(t.city);
+});
+function show(city){
+ const c=D.cities.find(x=>x.city===city);
+ detail.innerHTML=`<div class="big">${c.city} — ${c.next72_mm.toFixed(1)} mm</div>
+ <p><span class="tier" style="background:${c.color}">${c.label}</span></p>
+ <p>${c.action}</p>
+ <p>72 jam lalu: <b>${c.past72_mm.toFixed(1)} mm</b> · 7 hari ke depan: <b>${c.next7d_mm.toFixed(1)} mm</b> ·
+ 30 hari lalu total: <b>${c.past30d_mm.toFixed(1)} mm</b> · jam terderas: <b>${c.peak_hour_mm.toFixed(1)} mm/jam</b> ·
+ jam hujan lebat (≥10 mm): <b>${c.heavy_hours}</b></p>`;
+ const s=D.daily.filter(x=>x.city===city), cv=document.getElementById('chart'),x=cv.getContext('2d');
+ x.clearRect(0,0,cv.width,cv.height); const max=Math.max(...s.map(v=>v.mm),10),bw=cv.width/s.length;
+ s.forEach((v,i)=>{const h=v.mm/max*180;x.fillStyle=i>=s.length-7?'#c9930a':'#0b5e63';x.fillRect(i*bw+1,200-h,bw-2,h)});
+ x.fillStyle='#123332';x.font='13px system-ui';x.fillText('biru: 30 hari lalu · emas: 7 hari prakiraan · maks '+max.toFixed(1)+' mm/hari',8,16);
+}
+</script></body></html>
