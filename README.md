@@ -9,7 +9,7 @@ Built for **ClickHouse Data for Good** (APAC). Non-technical user first: no char
 > ⚠️ Not an official BMKG warning. Transparent heuristic over Open-Meteo forecast data. For evacuation decisions always follow BMKG & local BPBD.
 
 ## Live demo
-- Web: see repo description / Vercel URL in `docs/SUBMISSION-DRAFT.md`
+- Web: https://agungvg.github.io/banjirsiaga/ (GitHub Pages; Vercel deploy attempted 2026-12-25, credential returned 403 — retry after reconnect)
 - CLI: `python3 src/cli.py Jakarta`
 - MCP-style tools: `python3 src/mcp_server.py` (`city_risk`, `ranking`)
 
